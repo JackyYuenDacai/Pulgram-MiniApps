@@ -1,0 +1,45 @@
+.frame {
+    background: linear-gradient(125deg, #f3bd6780, #c4802b70), url("resources/board.png") center / cover;
+    box-shadow: 0 6px #884820, 0 15px 36px #0016109c, inset 0 0 0 2px #ffdf9e, inset 0 0 0 5px #95511c75;
+}
+#board { inset: 2% }
+.intersection {
+    --ink: #6c421e;
+    --x: 0%;
+    --y: 0%;
+    --w: 100%;
+    --h: 100%;
+    background: linear-gradient(var(--ink), var(--ink)) var(--x) center / var(--w) 1px no-repeat,
+                linear-gradient(var(--ink), var(--ink)) center var(--y) / 1px var(--h) no-repeat;
+}
+[data-col="0"] { --x: 100%; --w: 50% }
+[data-col="14"] { --w: 50% }
+[data-row="0"] { --y: 100%; --h: 50% }
+[data-row="14"] { --h: 50% }
+.intersection::before, .intersection::after { position: absolute; border-radius: 50% }
+.star::before { content: ""; inset: 40%; background: #51331b }
+.intersection:not([data-stone=""])::before {
+    content: "";
+    inset: 4%;
+    background: var(--stone) center / contain no-repeat;
+    box-shadow: 0 1px 2px #32130080;
+}
+[data-stone="black"] { --stone: url("resources/stone_black.png") }
+[data-stone="white"] { --stone: url("resources/stone_white.png") }
+.last::before { animation: place .18s ease-out }
+.last:not(.winning)::after { content: ""; inset: 38%; background: #f54c31; box-shadow: 0 0 0 1px #ffdb96 }
+.winning::after { content: ""; inset: 5%; border: 2px solid #e44329 }
+@media (hover: hover) {
+    .intersection[aria-disabled="false"]:hover::before { content: ""; inset: 12%; background: #124d4599 }
+}
+#board { touch-action: pinch-zoom }
+#board.aiming::before, #board.aiming::after {
+    content: ""; position: absolute; z-index: 2; pointer-events: none;
+    background: #a7321e; opacity: .78;
+}
+#board.aiming::before { top: var(--aim-y); width: 100%; height: 2px; transform: translateY(-50%) }
+#board.aiming::after { left: var(--aim-x); height: 100%; width: 2px; transform: translateX(-50%) }
+.intersection.aim::after {
+    content: ""; inset: -13%; border: 3px solid #a7321e;
+    box-shadow: 0 0 0 1px #ffebba; background: #ffdc8744;
+}

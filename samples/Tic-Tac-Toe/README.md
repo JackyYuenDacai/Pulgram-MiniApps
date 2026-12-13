@@ -1,19 +1,13 @@
-# Tic Tac Toe in WASM
+# Tic-Tac-Toe in Pulgram
 
-This is a simple example for creating your first game in web assembly. The logic for this tic-tac-toe game is written in C++.
+Choose two players on one device, a game against the computer, or a match in a Pulgram chat. X starts each round.
 
-![Tic Tac Toe game](tic-tac-toe.png)
+The C++ evaluator in `tic_tac_toe.cpp` runs through Emscripten. The JavaScript rules handle the computer opponent, highlight winning lines, and let the board work while WebAssembly loads or when it is unavailable.
 
-## Pre-requisites
+To rebuild the evaluator with [Emscripten](https://emscripten.org/docs/getting_started/downloads.html), run the following command in this directory.
 
-Download and Install Emscripten
+```sh
+emcc --bind -o tic_tac_toe.js tic_tac_toe.cpp
+```
 
-https://emscripten.org/docs/getting_started/downloads.html
-
-## Build command for converting C++ files to .wasm & .js files
-
-```emcc --bind -o tic_tac_toe.js tic_tac_toe.cpp```
-
-## Install Live Server to deploy & view your changes
-
-https://github.com/tapio/live-server#readme
+Serve the repository root to preview the source, or extract the complete `index.zip` to play the packaged version.
