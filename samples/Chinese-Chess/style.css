@@ -1,0 +1,131 @@
+#game .xq {
+    --ink: #103e39;
+    --red: #ac3021;
+    --char: "Kaiti SC", KaiTi, "STKaiti", "Noto Serif CJK SC", "Songti SC", serif;
+    width: min(100%, max(270px, 90vh - 208px), 546px);
+    margin: 0 auto;
+    color: #fff4d6;
+    font: 500 15px/1.35 system-ui, sans-serif;
+}
+#game .xq-info { display: grid; gap: 6px; margin: 0 0 12px }
+#game .xq-sides { display: flex; gap: 10px }
+#game .xq-side {
+    display: block;
+    flex: 1 1 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    font: 600 14px/1.35 system-ui, sans-serif;
+    border-bottom: 2px solid #ffffff26;
+    color: #c5d1df;
+    padding: 4px 0 7px;
+}
+#game .xq-side::before {
+    display: inline-block;
+    content: "";
+    width: 13px;
+    height: 13px;
+    vertical-align: -2px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px solid #f6dda4;
+    margin-right: 6px;
+}
+#game .xq-red::before { background: var(--red) }
+#game .xq-side.active { color: #ffe3a2; border-color: currentColor }
+#game .xq-turn { font-size: 18px; font-weight: 700 }
+#game .xq-note { min-height: 2.7em; color: #c7d6dd; font-size: 13px }
+#game .xq-board {
+    box-sizing: border-box;
+    position: relative;
+    aspect-ratio: 9 / 10;
+    width: 100%;
+    background: repeating-linear-gradient(116deg, #78482206 0 1px, transparent 1px 5px),
+        linear-gradient(135deg, #ffe4aa 0%, #e5ac66 58%, #f4c888 100%);
+    border-radius: 3.2%;
+    box-shadow: inset 0 0 0 2px #ffe1a1, inset 0 0 0 4px #aa6332, 0 5px #7e4529, 0 12px 24px #06111f66;
+    margin-bottom: 9px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+#game .xq-board > svg, #game .xq-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+}
+#game .xq-board text { font: 700 60px var(--char); text-anchor: middle; fill: #784121 }
+#game .xq-grid {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: repeat(10, minmax(0, 1fr));
+}
+#game button.xq-cell {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    background: transparent;
+    border-radius: 50%;
+    box-shadow: none;
+    opacity: 1;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    cursor: default;
+}
+#game button.xq-cell[aria-disabled="false"] { cursor: pointer }
+#game button.xq-cell:focus-visible { outline: 3px solid #007672; outline-offset: -2px }
+#game .xq-cell span:not(:empty) {
+    box-sizing: border-box;
+    width: 88%;
+    height: 88%;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 35% 20%, #fffae5, #f7d699 85%);
+    font: 800 clamp(16px, min(5.75vw, 4.6vh - 10.5px), 32px)/1 var(--char);
+    color: var(--ink);
+    pointer-events: none;
+    box-shadow: inset 0 0 0 2px #ffedb9, inset 0 0 0 3px currentColor, 0 2px #9a582b, 0 3px 4px #58241166;
+}
+#game .xq-cell.red span { color: var(--red) }
+#game .xq-cell.last { background: #ffed79c7 }
+#game .xq-cell[aria-pressed="true"] { background: #00836d; box-shadow: 0 0 0 2px #0c6156 }
+#game .xq-cell.alert { background: #e33316; box-shadow: 0 0 0 2px #e33316 }
+#game .xq-cell.target::after {
+    position: absolute;
+    content: "";
+    inset: 32%;
+    border-radius: 50%;
+    background: #006655;
+    box-shadow: 0 0 0 2px #fff1b6;
+    pointer-events: none;
+}
+#game .xq-cell.target:is(.red, .black)::after {
+    inset: 0;
+    background: transparent;
+    border: 3px solid #00735d;
+    box-shadow: 0 0 0 1px #fff1b6;
+}
+@media (orientation: portrait) {
+    body.native #game .xq { width: min(100%, max(268px, 90vh - 251px), 546px) }
+}
+@media (min-width: 560px) and (orientation: landscape) {
+    #game .xq {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr min(61%, max(260px, 90vh - 115px));
+        align-items: center;
+        gap: 18px;
+    }
+    body.native #game .xq { grid-template-columns: 1fr min(61%, max(211px, 90vh - 137px)) }
+    #game .xq-sides { display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: 10px }
+    #game .xq-info { grid-template-columns: minmax(0, 1fr); min-width: 0 }
+    #game .xq-cell span:not(:empty) { font-size: clamp(16px, min(3vw, 4.75vh - 5px), 28px) }
+}

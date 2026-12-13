@@ -1,0 +1,19 @@
+#game .sn-wrap { width: min(100%, max(260px, 100vh - 288px), 594px); margin: auto }
+#game .sn-grid { position:relative; border-radius: 15px; padding: 5px; background:#24475a; box-shadow: 0 10px 40px #02081866, inset 0 0 0 1px #69b498 }
+#game canvas { display:block; width:100%; aspect-ratio:1; border-radius:11px; touch-action:none }
+#game .sn-hud { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size:14px; margin-bottom:10px; font-variant-numeric:tabular-nums }
+#game .sn-hud strong { font-size:17px }
+#game .sn-cover { display:grid; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:min(82%,304px); padding:14px; text-align:center; border-radius:20px; background:#0e1a30ec; border:1px solid #6d967f77; box-shadow:0 14px 32px #030d2499; pointer-events:none }
+#game .sn-cover b { font-size:clamp(20px,5.4vw,28px); letter-spacing:-.04em }
+#game .sn-cover small { margin-top:5px; color:#bbcdda }
+#game .sn-cover button { background:#bef077; color:#102e20; border:0; border-radius:12px; font-weight:700; min-height:44px; margin-top:14px; pointer-events:auto }
+#game .sn-turns { display:flex; gap:8px; margin:16px 0 12px }
+#game .sn-turns button { flex:1; min-height:54px; border-radius:14px; border:1px solid #aeeec74a; background:#273953; color:#d2ffa0; box-shadow:0 4px #111f38; display:grid; place-items:center }
+#game .sn-turns button:active { background:#4b6734; transform:translateY(3px) }
+#game .sn-ranks { display:flex; flex-wrap:wrap; gap:6px 12px; justify-content:center; font-weight:600; font-size:13px; margin-top:18px; overflow-wrap:anywhere }
+@media(max-height:520px) and (orientation:landscape) {
+    #game .sn-wrap { width:100%; display:grid; align-items:center; grid-template-columns:minmax(230px,1.2fr) 1fr; column-gap:14px }
+    #game .sn-grid { grid-column:1; grid-row:1 / 4; width:min(100%,max(228px,100vh - 100px)); margin:auto }
+    #game .sn-turns button { min-height:44px }
+    #game .sn-hud, #game .sn-ranks { flex-wrap:wrap; margin:0 }
+}

@@ -7,10 +7,21 @@ SAMPLES = ROOT / "samples"
 GAMES = {"Chess": "resources.zip", "Gomoku": "resources.zip", "Tic-Tac-Toe": "index.zip"}
 
 
+TABLE_GAMES = (
+    "Draw-and-Guess", "Color-Match", "Multiplayer-Snake",
+    "Pulse-Memory", "Chinese-Chess", "Mahjong",
+)
+GAMES.update({game: "index.zip" for game in TABLE_GAMES})
+
+
 def package(game, archive):
     base = SAMPLES / game
-    entries = {name: base / name for name in ("index.html", "game.js", "rules.js", "style.css")}
-    for name in ("board.js", "board.css", "match.js"):
+    entries = {name: base / name for name in ("index.html", "game.js", "style.css")}
+    shared = ("table.js", "table.css", "room.js")
+    if game not in TABLE_GAMES:
+        entries["rules.js"] = base / "rules.js"
+        shared = ("board.js", "board.css", "match.js")
+    for name in shared:
         entries["shared/" + name] = SAMPLES / "shared" / name
     entries["shared/pulgram-bridge.js"] = ROOT / "sdk/pulgram-bridge.js"
     if game == "Tic-Tac-Toe":

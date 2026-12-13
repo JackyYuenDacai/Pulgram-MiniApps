@@ -1,0 +1,104 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+    color-scheme: dark;
+    --ink: #f7f7ff;
+    --muted: #b6c2dd;
+    --line: #c8d9ff29;
+    font: 16px/1.4 "Segoe UI", system-ui, sans-serif;
+    background: #10182e;
+    color: var(--ink);
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: radial-gradient(ellipse 80% 80% at 50% 0%, #2634549c, transparent 95%), #10182e;
+    padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+body.native { padding-top: max(64px, calc(env(safe-area-inset-top) + 46px)) }
+button, input, select { font: inherit; color: inherit }
+button { touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent }
+button:disabled { cursor: default }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+main { width: min(760px, 100%); margin: auto }
+.table-header, .table-row, .table-brand { display: flex; align-items: center; gap: 9px }
+.table-header { margin: 0 0 18px; justify-content: space-between }
+.table-brand {
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    gap: 7px;
+}
+#mode { color: var(--muted); font-weight: 600; letter-spacing: .085em; border-left: 1px solid #77819a; padding-left: 8px }
+#title { font-size: clamp(22px, 6.2vw, 36px); font-weight: 750; line-height: 1.12; letter-spacing: -.045em; margin: 4px 0 0 }
+.table-button {
+    min-height: 46px;
+    flex: 1;
+    padding: 9px 13px;
+    border-radius: 14px;
+    background: #afc7ff10;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 650;
+    transition: transform .15s, background .15s;
+}
+.table-button.primary { background: var(--accent); color: #111936; border-color: transparent }
+.table-button.icon { min-height: 42px; width: 42px; display: grid; place-items: center; padding: 0; border-radius: 50% }
+.table-button:disabled { opacity: .5 }
+.table-button:active { transform: scale(.96) }
+.table-card, #dialog {
+    width: min(100%, 422px);
+    margin: clamp(16px, 7vh, 85px) auto 0;
+    padding: clamp(18px, 5vw, 28px);
+    border: 1px solid var(--line);
+    background: #1b2745;
+    border-radius: 26px;
+    box-shadow: 0 16px 60px #040c2444;
+}
+.table-card h2, #dialog h2 { font-size: 23px; letter-spacing: -.03em; margin: 0 0 12px }
+.table-card p, #dialog p { color: var(--muted); margin: 8px 0 16px; white-space: pre-line; overflow-wrap: anywhere }
+#roster { font-weight: 650; color: var(--accent) }
+#rooms, #actions, #lobby, #hostTools { display: grid; gap: 12px }
+#rooms:empty, #lobbySize:empty, #setSize:empty { display: none }
+#name, #seats {
+    background: #0f1a31;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    min-height: 44px;
+    padding: 9px 12px;
+}
+#name { width: 100%; margin: 6px 0 14px }
+.table-card label, #seatLabel { font-size: 14px; color: var(--muted); font-weight: 600 }
+#seatLabel { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 }
+#discover, #cancel { width: 100%; margin-top: 10px }
+#dialog { margin: auto; width: min(400px, 94vw) }
+#dialog::backdrop { background: #02071cc4 }
+#dismiss { display: block; margin-top: 12px; width: 100% }
+#toast {
+    position: fixed; z-index: 10;
+    bottom: 16px; left: 50%;
+    transform: translateX(-50%); width: max-content; max-width: 92%;
+    padding: 10px 16px; border-radius: 14px;
+    background: #f3f5ff; color: #10172a; box-shadow: 0 6px 20px #0004;
+    font-size: 14px; font-weight: 600;
+}
+#outcome {
+    padding: 12px; margin-bottom: 14px;
+    background: #283857; border: 1px solid var(--line);
+    border-radius: 18px; text-align: center;
+}
+#again { display: block; color: var(--accent); margin: 0 0 8px; overflow-wrap: anywhere }
+#game { min-width: 0 }
+@media (max-width: 375px), (max-height: 640px) {
+    .table-header { margin-bottom: 12px }
+    .table-header .table-row { gap: 6px }
+    #title { font-size: 21px }
+    .table-button.icon { min-height: 40px; width: 40px }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important }
+}

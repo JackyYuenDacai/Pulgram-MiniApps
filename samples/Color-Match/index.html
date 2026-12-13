@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#10182e">
+    <title>Color Match Cards · Pulgram</title>
+    <link rel="stylesheet" href="../shared/table.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-players="4" style="--accent: #80ead3">
+    <main>
+        <header class="table-header">
+            <div>
+                <div class="table-brand"><svg viewBox="0 0 30 18" width="22" height="16" aria-hidden="true"><path d="M1 10H8L12 2L18 16L22 8H29" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/></svg>Pulgram <span id="mode"></span></div>
+                <h1 id="title"></h1>
+            </div>
+            <div class="table-row">
+                <button class="table-button icon" id="info" aria-label="How to play" title="How to play">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" aria-hidden="true"><path d="M8 8a4 4 0 1 1 6 3.5Q12 12.5 12 15M12 19h.01"/></svg>
+                </button>
+                <button class="table-button icon" id="manage" aria-label="Game options" title="Game options" hidden>
+                    <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="2" fill="#1d2a49" aria-hidden="true"><path d="M3 7h18M3 17h18"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg>
+                </button>
+            </div>
+        </header>
+        <section id="lobby" class="table-card" hidden>
+            <div id="browse">
+                <h2>Play with friends</h2>
+                <p>Match the color or symbol and clear your hand first.</p>
+                <label for="name">Your name</label>
+                <input id="name" maxlength="18" autocomplete="off">
+                <div id="rooms"></div>
+                <div class="table-row">
+                    <button id="host" class="table-button primary">Create room</button>
+                    <button id="practice" class="table-button">Practice</button>
+                </div>
+                <button id="discover" class="table-button">Find rooms</button>
+            </div>
+            <div id="waiting" hidden>
+                <h2>Game room</h2>
+                <p id="roster"></p>
+                <p id="waitingText"></p>
+                <div id="hostTools">
+                    <button id="invite" class="table-button">Invite again</button>
+                    <button id="start" class="table-button primary">Start game</button>
+                </div>
+                <button id="syncLobby" class="table-button" hidden>Sync room</button>
+                <button id="cancel" class="table-button">Leave</button>
+            </div>
+            <div id="lobbySize"><label id="seatLabel">Players, including computers<select id="seats"></select></label></div>
+        </section>
+        <section id="outcome" role="status" hidden>
+            <strong id="again"></strong>
+            <div class="table-row"><button class="table-button primary" id="replay">Play again</button><button class="table-button" id="back">Leave</button></div>
+        </section>
+        <section id="game" hidden></section>
+    </main>
+    <dialog id="dialog" aria-labelledby="prompt">
+        <h2 id="prompt"></h2>
+        <p id="about"></p>
+        <div id="actions">
+            <div id="setSize"></div>
+            <button class="table-button primary" id="restart">Start a new game</button>
+            <button class="table-button" id="refresh">Sync board</button>
+            <button class="table-button" id="quit">Leave</button>
+        </div>
+        <button class="table-button" id="dismiss">Close</button>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script src="../../sdk/pulgram-bridge.js"></script>
+    <script src="../shared/room.js"></script>
+    <script src="game.js"></script>
+    <script src="../shared/table.js"></script>
+</body>
+</html>

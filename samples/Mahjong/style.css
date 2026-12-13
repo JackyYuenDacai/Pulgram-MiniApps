@@ -1,0 +1,156 @@
+#game .mj-app {
+    container-type: inline-size;
+    color: #f6f2d9;
+    font: 500 15px/1.35 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+    -webkit-user-select: none;
+}
+#game .mj-app *, #game .mj-app *::before, #game .mj-app *::after { box-sizing: border-box }
+#game .mj-app [hidden] { display: none !important }
+#game .mj-felt {
+    position: relative;
+    background:
+        repeating-linear-gradient(45deg, #ffeebb03 0 1px, transparent 1px 4px),
+        radial-gradient(ellipse at 50% 55%, #177461, #115547 63%, #103c35);
+    border: 1px solid #b2985a;
+    box-shadow: inset 0 0 0 4px #0b3933, inset 0 0 0 5px #d7c5824d, 0 8px 28px #050f2236;
+    border-radius: 22px;
+    padding: clamp(12px, 3.4cqi, 22px);
+}
+#game .mj-top, #game .mj-seatline, #game .mj-status,
+#game .mj-footer, #game .mj-melds, #game .mj-meld, #game .mj-example {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+#game .mj-top { padding: 1px 3px 10px }
+#game .mj-kicker { text-transform: uppercase; font-size: 11px; font-weight: 800; color: #ffdc88; letter-spacing: .16em }
+#game .mj-remaining, #game .mj-seat { font-size: 13px; color: #caebe0 }
+#game .mj-seats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+}
+#game .mj-player {
+    min-width: 0;
+    border: 1px solid #a5e1bb36;
+    border-radius: 11px;
+    background: #072c2785;
+    padding: 6px clamp(5px, 2cqi, 13px);
+}
+#game .mj-player.mj-active { border-color: #f9d980; background: #0d352ee8 }
+#game .mj-seatline { gap: 2px; color: #e9d596; font-size: 12px }
+#game .mj-count { color: #b2d7c8; font-size: 11px }
+#game .mj-nickname {
+    font-weight: 650;
+    font-size: clamp(13px, 4cqi, 16px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+#game .mj-melds { justify-content: center; gap: 6px; margin-top: 7px; flex-wrap: wrap }
+#game .mj-meld { gap: 1px }
+#game .mj-player .mj-melds { gap: 4px; justify-content: start }
+#game .mj-center {
+    min-height: 109px;
+    padding: 10px 0;
+    display: grid;
+    align-content: center;
+    gap: 7px;
+}
+#game .mj-caption { font-size: 13px; color: #e7ecce; text-align: center }
+#game .mj-example { justify-content: center; gap: 3px; transform: translateY(-2px) }
+#game .mj-example > :first-child { transform: translateY(3px) rotate(-8deg) }
+#game .mj-example > :last-child { transform: translateY(3px) rotate(8deg) }
+#game .mj-pool {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(23px, 1fr));
+    align-content: start;
+    gap: 5px 3px;
+    max-height: 85px;
+    padding: 2px 3px 4px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #b7ecce88 transparent;
+    touch-action: pan-y;
+}
+#game .mj-status { padding: 9px 3px 0; border-top: 1px solid #b5d0b968 }
+#game .mj-state { color: #ffe4a4; font-size: clamp(15px, 4.2cqi, 19px); line-height: 1.25 }
+#game .mj-seat { flex-shrink: 0 }
+#game .mj-hand {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px clamp(2px, .9cqi, 6px);
+    padding: 16px 0 7px;
+}
+#game .mj-tile {
+    position: relative;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 42 / 56;
+    color: #174547;
+    background: linear-gradient(126deg, #fffef2, #f6ebcc);
+    border: 1px solid #fffbed;
+    border-radius: 11%;
+    box-shadow: 0 2px #c4b690, 0 5px #348c74, 0 7px 8px #07141975;
+    transition: transform .14s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+#game .mj-tile svg { width: 100%; height: 100%; position: absolute; inset: 0; display: block; pointer-events: none }
+#game .mj-meld .mj-tile, #game .mj-example .mj-tile,
+#game .mj-pool .mj-tile { box-shadow: 0 2px #b8aa7d, 0 3px 3px #15271370 }
+#game .mj-pool .mj-tile:last-child { outline: 2px solid #ffbd55 }
+#game .mj-example .mj-tile { width: 36px }
+#game .mj-meld .mj-tile { width: clamp(18px, 5.7cqi, 26px) }
+#game .mj-player .mj-tile { width: clamp(16px, 5cqi, 24px) }
+#game .mj-fresh::after {
+    content: "";
+    position: absolute;
+    right: -2px; top: -4px;
+    width: 11px; height: 11px;
+    background: #ffb749;
+    border: 2px solid #895523;
+    border-radius: 50%;
+}
+#game button.mj-tile, #game .mj-footer button { cursor: pointer }
+#game .mj-tile[aria-pressed=true] {
+    transform: translateY(-6px);
+    background: #ffe6a3;
+    border-color: #ffcb62;
+    box-shadow: 0 2px #ca8d32, 0 5px #a06421, 0 8px 12px #05091683;
+}
+#game .mj-footer { gap: 6px; margin-top: 11px; flex-wrap: wrap }
+#game .mj-hint { color: #d8e5e4; font-size: 14px; padding: 0 4px }
+#game .mj-footer button {
+    font: 700 15px/1.25 system-ui, sans-serif;
+    padding: 10px 12px;
+    flex: 1 1 100px;
+    min-height: 45px;
+    background: #ffda86;
+    color: #223733;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    touch-action: manipulation;
+}
+#game .mj-footer button.mj-pass { background: #ffffff0e; color: #fff3d8; border-color: #ffffff4d }
+#game .mj-footer button:disabled { opacity: .46; cursor: default }
+#game .mj-app button:focus-visible { outline: 3px solid #7df7d6; outline-offset: 2px; z-index: 1 }
+@container (min-width: 570px) {
+    #game .mj-hand { grid-template-columns: repeat(14, minmax(0, 1fr)); padding-top: 22px }
+    #game .mj-center { min-height: 160px }
+    #game .mj-pool { max-height: 135px; grid-template-columns: repeat(auto-fill, minmax(29px,1fr)) }
+    #game .mj-footer button { flex-grow: 0; min-width: 142px }
+    #game .mj-footer { justify-content: end }
+    #game .mj-hint { margin-right: auto }
+}
+@media (prefers-reduced-motion: reduce) {
+    #game .mj-tile { transition: none }
+}

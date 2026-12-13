@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10182e">
+<title>Games · Pulgram</title>
+<style>
+* { box-sizing: border-box }
+body {
+    background: radial-gradient(ellipse at 20% 0, #20335a66, transparent 60%), #10182e;
+    color: #f6f8ff;
+    font: 500 16px/1.4 system-ui, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+main {
+    width: min(1110px, 100%);
+    margin: auto;
+    padding: max(28px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+}
+h1, h2, p { margin: 0 }
+header { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 24px }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    color: #80eacb;
+}
+h1 { font-size: clamp(36px, 5vw, 52px); letter-spacing: -.055em; line-height: 1.15; margin-top: 5px }
+p { color: #b5c3df; font-size: 15px; max-width: 380px; text-wrap: balance; padding-bottom: 3px }
+h2 { font-size: 20px; margin: 30px 0 13px; letter-spacing: -.025em }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+a {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border-radius: 21px;
+    background: #1d2944;
+    box-shadow: inset 0 0 0 1px #afc8fc22, 0 8px 20px #060d211f;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: transform .16s, background .16s;
+}
+a:focus-visible { outline: 3px solid #80eacb; outline-offset: 3px }
+a:active { transform: scale(.98) }
+@media (hover: hover) {
+    a:hover { transform: translateY(-3px); background: #25375b }
+    a:hover .go { color: #80eacb }
+}
+.art { display: block; width: 100%; height: auto; aspect-ratio: 2.4; background: var(--back) }
+.shadow { filter: drop-shadow(0 6px 4px #0003) }
+.info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+    padding: 15px 48px 15px 18px;
+    gap: 4px;
+}
+strong { font-size: clamp(16px, 1.65vw, 20px); line-height: 1.21; font-weight: 700; letter-spacing: -.025em }
+.count { display: flex; gap: 7px; align-items: center; color: #bbcae6; font-size: 14px }
+.go { width: 22px; height: 22px; position: absolute; right: 17px; bottom: 30px; color: #bdcdea }
+.classics a { flex-direction: row; padding-left: 13px; align-items: center; background: #ffffff08; border-radius: 16px }
+.classics .mark { width: 46px; flex: none; border-radius: 12px }
+.classics strong { font-size: 17px }
+.classics .info { gap: 3px; padding-left: 13px }
+.classics a:hover { background: #263754 }
+@media (max-width: 850px) {
+    .art { aspect-ratio: 2 }
+    .grid { gap: 12px }
+    .info { padding: 13px 28px 13px 14px }
+    .go { width: 17px; right: 11px; bottom: 22px }
+    .classics .mark { width: 34px }
+}
+@media (max-width: 700px) {
+    main { padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)) }
+    header { display: block; margin-bottom: 17px }
+    p { margin-top: 8px; font-size: 14px; max-width: 400px }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+    .art { aspect-ratio: 1.84 }
+    a { border-radius: 16px }
+    .info { gap: 7px; padding: 12px }
+    .count { font-size: 13px; gap: 5px }
+    .go { right: 10px; bottom: 10px }
+    h2 { margin-top: 22px }
+    .classics { grid-template-columns: 1fr; gap: 8px }
+    .classics .info { align-items: center; flex-direction: row; padding: 19px 38px 19px 12px }
+    .classics .go { bottom: calc(50% - 11px); right: 13px }
+    .classics .count svg { display: none }
+}
+@media (max-width: 390px) {
+    .grid { gap: 9px }
+    strong { font-size: 15px }
+    .info { padding: 10px }
+    .count { font-size: 12px }
+    .go { width: 15px; right: 8px; bottom: 7px }
+}
+@media (max-width: 337px) {
+    .grid { grid-template-columns: 1fr }
+    .art { aspect-ratio: 2.5 }
+}
+@media (prefers-reduced-motion: reduce) {
+    a { transition: none }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <symbol id="players" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round">
+        <circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M16 4a3.5 3.5 0 0 1 0 7M18 14q4 1 4 6"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+    <pattern id="net" patternUnits="userSpaceOnUse" width="16" height="16">
+        <path d="M16 0H0V16" fill="none" stroke="#8fd9fd" stroke-opacity=".23"/>
+    </pattern>
+    <g id="ivory">
+        <rect width="58" height="83" rx="7" fill="#0c5245"/>
+        <rect width="58" height="78" rx="7" fill="#c9b991"/>
+        <rect width="58" height="73" rx="7" fill="#fff8de" stroke="#fffdf1"/>
+    </g>
+</defs></svg>
+<main>
+    <header>
+        <div>
+            <div class="brand"><svg width="28" height="19" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10H8L12 2L18 16L22 8H29" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/></svg>Pulgram</div>
+            <h1>Games</h1>
+        </div>
+        <p>Practice against the computer here, or open a game in Pulgram chat to play together.</p>
+    </header>
+    <div class="grid">
+        <a href="samples/Draw-and-Guess/index.html">
+            <svg aria-hidden="true" class="art" viewBox="0 0 336 140" preserveAspectRatio="xMidYMid slice" style="--back:linear-gradient(120deg,#f66e64,#ffad78)">
+                <path d="M8 108Q-9 32 51 68T10 133M267 17q58-35 32 12t45-7" stroke="#ffd5a6" stroke-width="5" fill="none" opacity=".6"/>
+                <g class="shadow" transform="rotate(-9 158 68)">
+                    <rect x="88" y="18" width="140" height="104" rx="10" fill="#f1c7a7"/>
+                    <rect x="88" y="14" width="140" height="104" rx="10" fill="#fffaec"/>
+                    <g fill="none" stroke="#354079" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M117 78h72l-11 14h-49zM149 73V32l-25 40zM156 39l28 32h-28z" fill="#ff9982"/>
+                        <circle cx="185" cy="40" r="10" fill="#ffd25b"/>
+                        <path d="M111 100q8-6 17 0t17 0 17 0 17 0 18 0" stroke="#2c9dbe"/>
+                    </g>
+                </g>
+                <g transform="translate(202 106) rotate(-52)" class="shadow">
+                    <path d="M0 0 23-12h83v24H23z" fill="#ffe5b1" stroke="#aa373b" stroke-width="2"/>
+                    <rect x="23" y="-12" width="84" height="24" rx="3" fill="#ed484a"/>
+                    <path d="M23-5h71" stroke="#ff9391" stroke-width="5"/>
+                    <path d="M0 0l9-5v10z" fill="#34335d"/>
+                    <path d="M94-12h10v24H94z" fill="#654487"/>
+                </g>
+            </svg>
+            <div class="info">
+                <strong>Draw &amp; Guess</strong>
+                <span class="count"><svg width="17" height="17" aria-hidden="true"><use href="#players"/></svg>2–12 players</span>
+            </div>
+            <svg aria-hidden="true" class="go"><use href="#arrow"/></svg>
+        </a>
+        <a href="samples/Color-Match/index.html">
+            <svg aria-hidden="true" class="art" viewBox="0 0 336 140" preserveAspectRatio="xMidYMid slice" style="--back:linear-gradient(120deg,#6441b0,#ab67de)">
+                <g fill="#fce9b5"><path d="M51 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM283 76l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><circle cx="268" cy="31" r="4"/><circle cx="42" cy="107" r="4"/></g>
+                <g class="shadow" font-family="system-ui,sans-serif" font-weight="900" fill="#30275f">
+                <g transform="translate(114 78) rotate(-24)">
+                    <rect x="-32" y="-46" width="64" height="92" rx="9" fill="#ff918a" stroke="#fff6e9" stroke-width="3"/>
+                    <text x="-24" y="-27" font-size="15">3</text>
+                    <circle r="20" fill="#fffef1" fill-opacity=".65"/>
+                    <text x="0" y="12" font-size="34" text-anchor="middle">3</text>
+                </g>
+                <g transform="translate(150 65) rotate(-9)">
+                    <rect x="-32" y="-46" width="64" height="92" rx="9" fill="#a090fa" stroke="#fff6e9" stroke-width="3"/>
+                    <text x="-24" y="-27" font-size="15">7</text>
+                    <circle r="20" fill="#fffef1" fill-opacity=".65"/>
+                    <text x="0" y="12" font-size="34" text-anchor="middle">7</text>
+                </g>
+                <g transform="translate(186 65) rotate(9)">
+                    <rect x="-32" y="-46" width="64" height="92" rx="9" fill="#6be1c5" stroke="#fff6e9" stroke-width="3"/>
+                    <text x="-24" y="-27" font-size="15">1</text>
+                    <circle r="20" fill="#fffef1" fill-opacity=".65"/>
+                    <text x="0" y="12" font-size="34" text-anchor="middle">1</text>
+                </g>
+                <g transform="translate(222 78) rotate(24)">
+                    <rect x="-32" y="-46" width="64" height="92" rx="9" fill="#ffe28b" stroke="#fff6e9" stroke-width="3"/>
+                    <text x="-24" y="-27" font-size="15">5</text>
+                    <circle r="20" fill="#fffef1" fill-opacity=".65"/>
+                    <text x="0" y="12" font-size="34" text-anchor="middle">5</text>
+                </g>
+                </g>
+            </svg>
+            <div class="info">
+                <strong>Color Match Cards</strong>
+                <span class="count"><svg width="17" height="17" aria-hidden="true"><use href="#players"/></svg>2–8 players</span>
+            </div>
+            <svg aria-hidden="true" class="go"><use href="#arrow"/></svg>
+        </a>
+        <a href="samples/Multiplayer-Snake/index.html">
+            <svg aria-hidden="true" class="art" viewBox="0 0 336 140" preserveAspectRatio="xMidYMid slice" style="--back:linear-gradient(135deg,#112c4f,#204567)">
+                <rect width="336" height="140" fill="url(#net)"/>
+                <path d="M72 135v-26q0-15 15-15h17q16 0 16-16V55q0-15 16-15h32q16 0 16 16v21q0 15 15 15h17" fill="none" stroke="#55ffd0" stroke-width="31" opacity=".13"/>
+                <g fill="#72ee98">
+                <rect x="63" y="123" width="18" height="18" rx="5" opacity="0.38"/><rect x="63" y="103" width="18" height="18" rx="5" opacity="0.42"/><rect x="63" y="83" width="18" height="18" rx="5" opacity="0.47"/><rect x="83" y="83" width="18" height="18" rx="5" opacity="0.51"/><rect x="103" y="83" width="18" height="18" rx="5" opacity="0.55"/><rect x="103" y="63" width="18" height="18" rx="5" opacity="0.59"/><rect x="103" y="43" width="18" height="18" rx="5" opacity="0.64"/><rect x="103" y="23" width="18" height="18" rx="5" opacity="0.68"/><rect x="123" y="23" width="18" height="18" rx="5" opacity="0.72"/><rect x="143" y="23" width="18" height="18" rx="5" opacity="0.77"/><rect x="163" y="23" width="18" height="18" rx="5" opacity="0.81"/><rect x="183" y="23" width="18" height="18" rx="5" opacity="0.85"/><rect x="183" y="43" width="18" height="18" rx="5" opacity="0.90"/><rect x="183" y="63" width="18" height="18" rx="5" opacity="0.94"/><rect x="183" y="83" width="18" height="18" rx="5" opacity="0.98"/>
+                <rect x="202" y="80" width="26" height="24" rx="7" fill="#a8fc71"/>
+                </g>
+                <circle cx="220" cy="87" r="2.8" fill="#13333b"/><circle cx="220" cy="97" r="2.8" fill="#13333b"/>
+                <circle cx="258" cy="92" r="15" fill="#ff5278" opacity=".24"/><circle cx="258" cy="92" r="9" fill="#ff5c6e"/><circle cx="255" cy="89" r="3" fill="#ffd4bb"/>
+                <g fill="#787dff"><rect x="296" y="12" width="18" height="18" rx="5"/><rect x="276" y="12" width="18" height="18" rx="5"/><rect x="256" y="12" width="18" height="18" rx="5"/></g>
+            </svg>
+            <div class="info">
+                <strong>Multiplayer Snake</strong>
+                <span class="count"><svg width="17" height="17" aria-hidden="true"><use href="#players"/></svg>2–10 players</span>
+            </div>
+            <svg aria-hidden="true" class="go"><use href="#arrow"/></svg>
+        </a>
+        <a href="samples/Pulse-Memory/index.html">
+            <svg aria-hidden="true" class="art" viewBox="0 0 336 140" preserveAspectRatio="xMidYMid slice" style="--back:linear-gradient(120deg,#29295b,#5539ab)">
+                <g stroke="#adadff" stroke-width="2" fill="none" opacity=".35">
+                    <circle cx="168" cy="70" r="80"/><circle cx="168" cy="70" r="95"/>
+                    <path d="M0 72h40l10-18 14 34 10-16h37m117 0h40l9-20 13 40 11-20h35" stroke-width="5" stroke-linejoin="round"/>
+                </g>
+                <g class="shadow" transform="rotate(-10 168 70)">
+                    <rect x="107" y="9" width="122" height="122" rx="35" fill="#171c4b" stroke="#a1afff" stroke-width="1.5"/>
+                    <rect x="117" y="19" width="48" height="48" rx="16" fill="#ac95ff"/>
+                    <rect x="171" y="19" width="48" height="48" rx="16" fill="#68e0ff" stroke="#a8fcff" stroke-width="4"/>
+                    <rect x="117" y="73" width="48" height="48" rx="16" fill="#589dff"/>
+                    <rect x="171" y="73" width="48" height="48" rx="16" fill="#ff95c7"/>
+                    <path d="M179 43h8l5-10 6 20 5-10h8" stroke="#134374" stroke-width="3" fill="none" stroke-linejoin="round"/>
+                </g>
+            </svg>
+            <div class="info">
+                <strong>Pulse Memory</strong>
+                <span class="count"><svg width="17" height="17" aria-hidden="true"><use href="#players"/></svg>2–6 players</span>
+            </div>
+            <svg aria-hidden="true" class="go"><use href="#arrow"/></svg>
+        </a>
+        <a href="samples/Chinese-Chess/index.html">
+            <svg aria-hidden="true" class="art" viewBox="0 0 336 140" preserveAspectRatio="xMidYMid slice" style="--back:linear-gradient(120deg,#085349,#328774)">
+                <g transform="rotate(-8 168 70)">
+                    <path d="M-20 27h380M-20 70h380M-20 113h380M39-30v200M82-30v200M125-30v200M168-30v200M211-30v200M254-30v200M297-30v200M125 27l86 86m0-86-86 86" fill="none" stroke="#d5e6b2" stroke-opacity=".48" stroke-width="1.6"/>
+                </g>
+                <g class="shadow" text-anchor="middle" font-size="34" font-family="KaiTi,serif" font-weight="bold">
+                <g transform="translate(119 54) rotate(-10)" fill="#ad3826">
+                    <circle cy="5" r="31" fill="#995629"/><circle r="31" fill="#ffe1a4" stroke="#fff0c5" stroke-width="1.8"/>
+                    <circle r="26" stroke="#ad3826" stroke-width="1.8" fill="none"/><text y="12">車</text>
+                </g>
+                <g transform="translate(209 48) rotate(12)" fill="#214539">
+                    <circle cy="5" r="31" fill="#995629"/><circle r="31" fill="#ffe1a4" stroke="#fff0c5" stroke-width="1.8"/>
+                    <circle r="26" stroke="#214539" stroke-width="1.8" fill="none"/><text y="12">將</text>
+                </g>
+                <g transform="translate(176 100) rotate(6)" fill="#ad3826">
+                    <circle cy="5" r="31" fill="#995629"/><circle r="31" fill="#ffe1a4" stroke="#fff0c5" stroke-width="1.8"/>
+                    <circle r="26" stroke="#ad3826" stroke-width="1.8" fill="none"/><text y="12">馬</text>
+                </g>
+                </g>
+            </svg>
+            <div class="info">
+                <strong>Chinese Chess</strong>
+                <span class="count"><svg width="17" height="17" aria-hidden="true"><use href="#players"/></svg>2 players</span>
+            </div>
+            <svg aria-hidden="true" class="go"><use href="#arrow"/></svg>
+        </a>
+        <a href="samples/Mahjong/index.html">
+            <svg aria-hidden="true" class="art" viewBox="0 0 336 140" preserveAspectRatio="xMidYMid slice" style="--back:linear-gradient(110deg,#08453d,#148774)">
+                <g fill="none" stroke="#f6de8c" stroke-opacity=".3"><rect x="11" y="10" width="314" height="120" rx="9"/><rect x="15" y="14" width="306" height="112" rx="6"/></g>
+                <g class="shadow">
+                    <g transform="translate(66 42) rotate(-13)">
+                        <use href="#ivory"/>
+                        <g stroke-width="3" fill="none"><circle cx="15" cy="20" r="9" stroke="#295879"/><circle cx="43" cy="20" r="9" stroke="#295879"/><circle cx="15" cy="52" r="9" stroke="#295879"/><circle cx="43" cy="52" r="9" stroke="#295879"/><circle cx="29" cy="36" r="9" stroke="#bf3739"/></g>
+                    </g>
+                    <g transform="translate(207 27) rotate(13)">
+                        <use href="#ivory"/>
+                        <path d="M17 10v21M41 10v21M17 43v20M41 43v20M10 12h14m10 0h14M10 29h14m10 0h14M10 45h14m10 0h14M10 61h14m10 0h14" stroke="#177756" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                    <g transform="translate(139 24)">
+                        <use href="#ivory"/>
+                        <path d="M10 49V22h38v27M11 46h36M29 10v53" stroke="#c74234" stroke-width="5" fill="none" stroke-linejoin="round"/>
+                    </g>
+                </g>
+            </svg>
+            <div class="info">
+                <strong>Mahjong</strong>
+                <span class="count"><svg width="17" height="17" aria-hidden="true"><use href="#players"/></svg>4 players</span>
+            </div>
+            <svg aria-hidden="true" class="go"><use href="#arrow"/></svg>
+        </a>
+    </div>
+    <h2>More classics</h2>
+    <div class="grid classics">
+        <a href="samples/Chess/index.html">
+            <svg aria-hidden="true" class="mark" viewBox="0 0 64 64" style="background:#e8bc7c">
+                <path d="M14 45h38v6H14zM21 40V30L15 23V13h8v6h5v-6h8v6h5v-6h8v10l-6 7v10z" fill="#2f3644"/>
+            </svg>
+            <div class="info">
+                <strong>Chess</strong>
+                <span class="count"><svg width="17" height="17" aria-hidden="true"><use href="#players"/></svg>2 players</span>
+            </div>
+            <svg aria-hidden="true" class="go"><use href="#arrow"/></svg>
+        </a>
+        <a href="samples/Gomoku/index.html">
+            <svg aria-hidden="true" class="mark" viewBox="0 0 64 64" style="background:#e7be7e">
+                <path d="M0 20h64M0 44h64M20 0v64M44 0v64" stroke="#67472b"/><circle cx="20" cy="20" r="10" fill="#282622"/><circle cx="44" cy="44" r="10" fill="#fff8e3"/>
+            </svg>
+            <div class="info">
+                <strong>Gomoku</strong>
+                <span class="count"><svg width="17" height="17" aria-hidden="true"><use href="#players"/></svg>2 players</span>
+            </div>
+            <svg aria-hidden="true" class="go"><use href="#arrow"/></svg>
+        </a>
+        <a href="samples/Tic-Tac-Toe/index.html">
+            <svg aria-hidden="true" class="mark" viewBox="0 0 64 64" style="background:#16483e">
+                <path d="M11 12l17 17m0-17L11 29" stroke="#a4ead0" stroke-width="5" stroke-linecap="round"/><circle cx="43" cy="43" r="11" stroke="#ffbd86" stroke-width="5" fill="none"/>
+            </svg>
+            <div class="info">
+                <strong>Tic-Tac-Toe</strong>
+                <span class="count"><svg width="17" height="17" aria-hidden="true"><use href="#players"/></svg>2 players</span>
+            </div>
+            <svg aria-hidden="true" class="go"><use href="#arrow"/></svg>
+        </a>
+    </div>
+</main>
+</body>
+</html>
